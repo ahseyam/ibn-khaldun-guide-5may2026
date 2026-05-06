@@ -290,51 +290,29 @@ p{font-size:13.5px;line-height:1.85;color:var(--text)}
 @media(max-width:980px){.org-grid-3{grid-template-columns:1fr}.org-sub-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.org-sub-grid{grid-template-columns:1fr}}
 
-/* === تَجاوُب الهَياكِل الشَجَرية (tree-fork) لِشاشات الجَوّال === */
+/* === تَجاوُب الهَياكِل الشَجَرية — تَصغير تِلقائي (Scale) لِلجَوّال مَع الإبقاء عَلى التَخطيط الأُفُقي === */
 @media (max-width: 900px) {
-  .tree-fork {
-    flex-direction: column;
-    gap: 18px;
-    padding-top: 30px;
-  }
-  .tree-fork-child {
-    flex: 0 0 auto;
-    width: 100%;
-    max-width: 100%;
-  }
-  /* إخفاء الخُطوط الأُفُقية بَين الأَبناء */
-  .tree-fork-child::before,
-  .tree-fork-child::after { display: none !important; }
-  /* الإبقاء عَلى السيقان العَمودية لِكُلّ طِفل */
-  .tree-fork-child > .fork-stem {
-    top: -18px;
-    height: 14px;
-  }
-  .tree-fork-child > .fork-stem::after {
-    top: 14px;
-  }
-  /* تَوسيط جِذع الأَب */
-  .tree-fork::before {
-    height: 18px;
-  }
+  .org-chart { zoom: 0.7; padding: 12px 8px; }
 }
-@media (max-width: 900px) {
-  .org-row { flex-direction: column; align-items: center; }
-  .org-row > .org-node { width: 100%; max-width: 360px; }
-  .tree-aside-row { flex-direction: column; gap: 8px; }
-  .tree-aside-row .aside-connector { width: 2px; height: 12px; }
-  .org-office-row { flex-direction: column; align-items: center; gap: 8px; }
-  .org-chart { padding: 14px 10px; }
-  .org-node { min-width: 0; max-width: 100%; width: auto; padding: 9px 13px; font-size: 12.5px; }
-  .org-node.head { font-size: 13px; padding: 11px 16px; }
-  .org-node.support, .org-node.office { font-size: 11.5px; padding: 7px 11px; min-width: 0; }
+@media (max-width: 720px) {
+  .org-chart { zoom: 0.55; }
 }
 @media (max-width: 520px) {
-  .tree-fork { gap: 14px; padding-top: 24px; }
-  .org-node { font-size: 11.5px; padding: 8px 11px; }
-  .org-node.head { font-size: 12.5px; padding: 10px 14px; }
-  .org-node.support-mini, #org-leadership .org-node.support-mini { font-size: 9.5px; padding: 4px 7px; max-width: 110px; }
-  .org-meta, .org-mini-meta { font-size: 10px; }
+  .org-chart { zoom: 0.45; }
+}
+@media (max-width: 400px) {
+  .org-chart { zoom: 0.38; }
+}
+/* Firefox fallback (لا يَدعَم zoom) — تَمرير أُفُقي */
+@supports not (zoom: 0.5) {
+  @media (max-width: 900px) {
+    .org-chart {
+      overflow-x: auto;
+      max-width: 100vw;
+      -webkit-overflow-scrolling: touch;
+    }
+    .org-chart > * { min-width: 900px; }
+  }
 }
 /* ===== Decision Tree Flowchart (Section 11) ===== */
 .flow{display:flex;flex-direction:column;align-items:center;gap:0;padding:32px 20px;background:linear-gradient(135deg,#f0f9ff,#ecfdf5);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:24px;position:relative}
